@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Islamic Hub - Prayer Times</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loader -->
+    <div id="loader" class="loader">
+        <div class="loader-content">
+            <i class="fas fa-mosque"></i>
+            <p>بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <i class="fas fa-star-and-crescent"></i>
+                <span>Islamic Hub</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link active"><i class="fas fa-clock"></i> Prayer Times</a></li>
+                <li><a href="quran.html" class="nav-link"><i class="fas fa-quran"></i> Quran</a></li>
+                <li><a href="books.html" class="nav-link"><i class="fas fa-book"></i> Books</a></li>
+            </ul>
+            <div class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero prayer-hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="arabic-text">ٱلسَّلَامُ عَلَيْكُمْ</h1>
+            <p class="hero-subtitle">Welcome to Islamic Hub</p>
+            <div class="islamic-date" id="islamicDate"></div>
+            <div class="gregorian-date" id="gregorianDate"></div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Location Section -->
+        <section class="location-section">
+            <div class="container">
+                <div class="location-card">
+                    <div class="location-header">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h2>Your Location</h2>
+                    </div>
+                    <div class="location-controls">
+                        <div class="location-display">
+                            <span id="currentLocation">Detecting location...</span>
+                            <button id="detectLocation" class="btn btn-icon" title="Auto Detect">
+                                <i class="fas fa-crosshairs"></i>
+                            </button>
+                        </div>
+                        <div class="location-selectors">
+                            <select id="countrySelect" class="select-input">
+                                <option value="">Select Country</option>
+                            </select>
+                            <select id="citySelect" class="select-input">
+                                <option value="">Select City</option>
+                            </select>
+                            <select id="methodSelect" class="select-input">
+                                <option value="1">University of Islamic Sciences, Karachi</option>
+                                <option value="2">Islamic Society of North America</option>
+                                <option value="3">Muslim World League</option>
+                                <option value="4">Umm Al-Qura University, Makkah</option>
+                                <option value="5">Egyptian General Authority</option>
+                                <option value="11">Majlis Ugama Islam Singapura</option>
+                                <option value="14">Bangladesh Islamic Foundation</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Next Prayer Countdown -->
+        <section class="countdown-section">
+            <div class="container">
+                <div class="countdown-card">
+                    <div class="countdown-header">
+                        <h2>Next Prayer</h2>
+                        <span id="nextPrayerName" class="next-prayer-name">Loading...</span>
+                    </div>
+                    <div class="countdown-timer" id="countdown">
+                        <div class="time-block">
+                            <span id="hours">00</span>
+                            <label>Hours</label>
+                        </div>
+                        <div class="time-separator">:</div>
+                        <div class="time-block">
+                            <span id="minutes">00</span>
+                            <label>Minutes</label>
+                        </div>
+                        <div class="time-separator">:</div>
+                        <div class="time-block">
+                            <span id="seconds">00</span>
+                            <label>Seconds</label>
+                        </div>
+                    </div>
+                    <div class="countdown-progress">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Prayer Times Grid -->
+        <section class="prayer-times-section">
+            <div class="container">
+                <h2 class="section-title"><i class="fas fa-mosque"></i> Today's Prayer Times</h2>
+                <div class="prayer-grid" id="prayerGrid">
+                    <div class="prayer-card" data-prayer="fajr">
+                        <div class="prayer-icon"><i class="fas fa-sun"></i></div>
+                        <h3>Fajr</h3>
+                        <p class="prayer-arabic">الفجر</p>
+                        <span class="prayer-time" id="fajrTime">--:--</span>
+                        <div class="prayer-status" id="fajrStatus"></div>
+                    </div>
+                    <div class="prayer-card" data-prayer="sunrise">
+                        <div class="prayer-icon"><i class="fas fa-sun"></i></div>
+                        <h3>Sunrise</h3>
+                        <p class="prayer-arabic">الشروق</p>
+                        <span class="prayer-time" id="sunriseTime">--:--</span>
+                        <div class="prayer-status" id="sunriseStatus"></div>
+                    </div>
+                    <div class="prayer-card" data-prayer="dhuhr">
+                        <div class="prayer-icon"><i class="fas fa-sun"></i></div>
+                        <h3>Dhuhr</h3>
+                        <p class="prayer-arabic">الظهر</p>
+                        <span class="prayer-time" id="dhuhrTime">--:--</span>
+                        <div class="prayer-status" id="dhuhrStatus"></div>
+                    </div>
+                    <div class="prayer-card" data-prayer="asr">
+                        <div class="prayer-icon"><i class="fas fa-cloud-sun"></i></div>
+                        <h3>Asr</h3>
+                        <p class="prayer-arabic">العصر</p>
+                        <span class="prayer-time" id="asrTime">--:--</span>
+                        <div class="prayer-status" id="asrStatus"></div>
+                    </div>
+                    <div class="prayer-card" data-prayer="maghrib">
+                        <div class="prayer-icon"><i class="fas fa-cloud-moon"></i></div>
+                        <h3>Maghrib</h3>
+                        <p class="prayer-arabic">المغرب</p>
+                        <span class="prayer-time" id="maghribTime">--:--</span>
+                        <div class="prayer-status" id="maghribStatus"></div>
+                    </div>
+                    <div class="prayer-card" data-prayer="isha">
+                        <div class="prayer-icon"><i class="fas fa-moon"></i></div>
+                        <h3>Isha</h3>
+                        <p class="prayer-arabic">العشاء</p>
+                        <span class="prayer-time" id="ishaTime">--:--</span>
+                        <div class="prayer-status" id="ishaStatus"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Islamic Counters -->
+        <section class="counters-section">
+            <div class="container">
+                <h2 class="section-title"><i class="fas fa-chart-bar"></i> Islamic Statistics</h2>
+                <div class="counters-grid">
+                    <div class="counter-card">
+                        <i class="fas fa-users"></i>
+                        <div class="counter-value" data-target="1900000000" id="muslimPopulation">0</div>
+                        <p>World Muslim Population</p>
+                    </div>
+                    <div class="counter-card">
+                        <i class="fas fa-mosque"></i>
+                        <div class="counter-value" data-target="3600000" id="mosqueCount">0</div>
+                        <p>Mosques Worldwide</p>
+                    </div>
+                    <div class="counter-card">
+                        <i class="fas fa-quran"></i>
+                        <div class="counter-value" data-target="6236" id="quranVerses">0</div>
+                        <p>Verses in Quran</p>
+                    </div>
+                    <div class="counter-card">
+                        <i class="fas fa-book-open"></i>
+                        <div class="counter-value" data-target="114" id="surahCount">0</div>
+                        <p>Surahs in Quran</p>
+                    </div>
+                    <div class="counter-card">
+                        <i class="fas fa-globe-asia"></i>
+                        <div class="counter-value" data-target="57" id="islamicCountries">0</div>
+                        <p>Islamic Countries (OIC)</p>
+                    </div>
+                    <div class="counter-card">
+                        <i class="fas fa-kaaba"></i>
+                        <div class="counter-value" data-target="2500000" id="hajjPilgrims">0</div>
+                        <p>Annual Hajj Pilgrims</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tasbeeh Counter -->
+        <section class="tasbeeh-section">
+            <div class="container">
+                <h2 class="section-title"><i class="fas fa-hand-holding-heart"></i> Digital Tasbeeh</h2>
+                <div class="tasbeeh-container">
+                    <div class="tasbeeh-card">
+                        <div class="tasbeeh-display">
+                            <span class="tasbeeh-count" id="tasbeehCount">0</span>
+                            <span class="tasbeeh-total">Total: <span id="totalTasbeeh">0</span></span>
+                        </div>
+                        <div class="tasbeeh-dhikr">
+                            <select id="dhikrSelect" class="select-input">
+                                <option value="سُبْحَانَ اللَّهِ">SubhanAllah - سُبْحَانَ اللَّهِ</option>
+                                <option value="الْحَمْدُ لِلَّهِ">Alhamdulillah - الْحَمْدُ لِلَّهِ</option>
+                                <option value="اللَّهُ أَكْبَرُ">Allahu Akbar - اللَّهُ أَكْبَرُ</option>
+                                <option value="لَا إِلَٰهَ إِلَّا اللَّهُ">La ilaha illallah - لَا إِلَٰهَ إِلَّا اللَّهُ</option>
+                                <option value="أَسْتَغْفِرُ اللَّهَ">Astaghfirullah - أَسْتَغْفِرُ اللَّهَ</option>
+                            </select>
+                        </div>
+                        <div class="tasbeeh-buttons">
+                            <button id="tasbeehBtn" class="btn btn-tasbeeh">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                        <div class="tasbeeh-controls">
+                            <button id="resetTasbeeh" class="btn btn-secondary">Reset</button>
+                            <button id="saveTasbeeh" class="btn btn-primary">Save Progress</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Qibla Direction -->
+        <section class="qibla-section">
+            <div class="container">
+                <h2 class="section-title"><i class="fas fa-kaaba"></i> Qibla Direction</h2>
+                <div class="qibla-container">
+                    <div class="qibla-compass" id="qiblaCompass">
+                        <div class="compass-arrow" id="compassArrow">
+                            <i class="fas fa-location-arrow"></i>
+                        </div>
+                        <div class="compass-degree" id="qiblaDegree">--°</div>
+                    </div>
+                    <p class="qibla-info">Point your device towards the arrow to face Qibla</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Monthly Calendar -->
+        <section class="calendar-section">
+            <div class="container">
+                <h2 class="section-title"><i class="fas fa-calendar-alt"></i> Monthly Prayer Calendar</h2>
+                <div class="calendar-controls">
+                    <button id="prevMonth" class="btn btn-icon"><i class="fas fa-chevron-left"></i></button>
+                    <span id="calendarMonth">Loading...</span>
+                    <button id="nextMonth" class="btn btn-icon"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="calendar-table-wrapper">
+                    <table class="calendar-table" id="prayerCalendar">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Day</th>
+                                <th>Fajr</th>
+                                <th>Sunrise</th>
+                                <th>Dhuhr</th>
+                                <th>Asr</th>
+                                <th>Maghrib</th>
+                                <th>Isha</th>
+                            </tr>
+                        </thead>
+                        <tbody id="calendarBody">
+                        </tbody>
+                    </table>
+                </div>
+                <button id="downloadCalendar" class="btn btn-primary">
+                    <i class="fas fa-download"></i> Download Calendar (PDF)
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-star-and-crescent"></i> Islamic Hub</h3>
+                    <p>Your complete Islamic companion for prayer times, Quran, and Islamic literature.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Prayer Times</a></li>
+                        <li><a href="quran.html">Listen Quran</a></li>
+                        <li><a href="books.html">Islamic Books</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Settings</h3>
+                    <div class="theme-toggle">
+                        <label>Dark Mode</label>
+                        <input type="checkbox" id="themeToggle" class="toggle-input">
+                    </div>
+                    <div class="notification-toggle">
+                        <label>Prayer Notifications</label>
+                        <input type="checkbox" id="notificationToggle" class="toggle-input">
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Islamic Hub. All rights reserved.</p>
+                <p class="arabic-text">جَزَاكَ ٱللَّٰهُ خَيْرًا</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/prayer.js"></script>
+</body>
+</html>
